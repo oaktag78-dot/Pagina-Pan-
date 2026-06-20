@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panadería El Panque Dorado</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background:#fdf8f2;
+    color:#333;
+}
+
+header{
+    background:linear-gradient(135deg,#8b4513,#d4a017);
+    color:white;
+    text-align:center;
+    padding:40px 20px;
+}
+
+header h1{font-size:3rem;}
+header p{font-size:1.2rem;}
+
+nav{
+    background:#5c3317;
+    padding:15px;
+    text-align:center;
+    position:sticky;
+    top:0;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 15px;
+    font-weight:bold;
+}
+
+.hero{
+    text-align:center;
+    padding:60px 20px;
+}
+
+.hero h2{
+    color:#8b4513;
+    font-size:2.5rem;
+}
+
+section{
+    padding:50px 20px;
+}
+
+.titulo{
+    text-align:center;
+    color:#8b4513;
+    margin-bottom:20px;
+}
+
+.contacto{
+    max-width:900px;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.boton{
+    display:inline-block;
+    background:#d4a017;
+    color:white;
+    padding:12px 20px;
+    border-radius:10px;
+    text-decoration:none;
+    margin-top:10px;
+    border:none;
+    cursor:pointer;
+}
+
+.boton:hover{
+    background:#8b4513;
+}
+
+iframe{
+    width:100%;
+    height:300px;
+    border:0;
+    border-radius:15px;
+    margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🍞 Panadería El Panque Dorado</h1>
+<p>Tradición, sabor y calidad en cada pieza</p>
+</header>
+
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#pedido">Pedido</a>
+<a href="#productos-dia">Productos del día</a>
+<a href="#contacto">Contacto</a>
+</nav>
+
+<section class="hero" id="inicio">
+<h2>Bienvenidos 🥐</h2>
+<p>El mejor pan fresco todos los días 🍞</p>
+</section>
+<img src="pan.png" width="600" height="300" style="display:block; margin:auto;">
+
+
+<!-- 🥖 PRODUCTOS DEL DÍA (AQUÍ YA BIEN COLOCADO) -->
+<section id="productos-dia"></section>
+
+<!-- 🧾 PEDIDO -->
+<section id="pedido">
+<h2 class="titulo">Haz tu pedido</h2>
+
+<div class="contacto">
+
+<p>Selecciona productos:</p>
+
+
+<label><input type="checkbox" value="Cuernos"> 🥐 Cuernos ($10) - Cantidad:
+<input type="number" min="1" value="" id="Cuernos"></label><br><br>
+
+<label><input type="checkbox" value="Moños"> 🥯 Moños ($10) - Cantidad:
+<input type="number" min="1" value="" id="Moños"></label><br><br>
+
+<label><input type="checkbox" value="Mantecadas"> 🧁 Mantecadas ($10) - Cantidad:
+<input type="number" min="1" value="" id="Mantecadas"></label><br><br>
+
+<label><input type="checkbox" value="Bombas"> 🍩 Bombas ($15) - Cantidad:
+<input type="number" min="1" value="" id="Bombas"></label><br><br>
+
+<label><input type="checkbox" value="Estropajos"> 🥖 Estropajos ($10) - Cantidad:
+<input type="number" min="1" value="" id="Estropajos"></label><br><br>
+
+<label><input type="checkbox" value="Laureles"> 🍞 Laureles ($10) - Cantidad:
+<input type="number" min="1" value="" id="Laureles"></label><br><br>
+
+<label><input type="checkbox" value="Barritas de Piña"> 🍍 Barritas de Piña ($10) - Cantidad:
+<input type="number" min="1" value="" id="Barritas de Piña"></label><br><br>
+
+<label><input type="checkbox" value="Orejas"> 🥐 Orejas ($10) - Cantidad:
+<input type="number" min="1" value="" id="Orejas"></label><br><br>
+
+<label><input type="checkbox" value="Canillas"> 🥖 Canillas ($10) - Cantidad:
+<input type="number" min="1" value="" id="Canillas"></label><br><br>
+
+<label><input type="checkbox" value="Roscas de Canela"> 🍥 Roscas de Canela ($10) - Cantidad:
+<input type="number" min="1" value="" id="Roscas de Canela"></label><br><br>
+
+<label><input type="checkbox" value="Pan de Filadelfia"> 🧀 Pan de Filadelfia ($15) - Cantidad:
+<input type="number" min="1" value="" id="Pan de Filadelfia"></label><br><br>
+
+<label><input type="checkbox" value="Mini Baguette"> 🥖 Mini Baguette ($10) - Cantidad:
+<input type="number" min="1" value="" id="Mini Baguette"></label><br><br>
+
+<button class="boton" onclick="agregarPedido()">Enviar pedido por WhatsApp</button>
+
+<h3>🧾 Tu pedido:</h3>
+<ul id="listaPedido"></ul>
+<h3 id="total"></h3>
+
+</div>
+</section>
+
+<!-- 📞 CONTACTO -->
+<section id="contacto">
+<h2 class="titulo">Contacto</h2>
+
+<div class="contacto">
+
+<p><strong>📧 Correo:</strong> panaderiaelpanque6@gmail.com</p>
+<p><strong>📞 Teléfono:</strong> 2296995834</p>
+<p><strong>📍 Dirección:</strong> E. Morales 3275, Veracruz</p>
+
+<a href="https://www.google.com/maps/search/?api=1&query=E.+Morales+3275+Veracruz"
+target="_blank"
+class="boton">🗺️ Abrir en Google Maps</a>
+
+<a href="tel:2296995834" class="boton">📞 Llamar</a>
+
+<iframe
+src="https://www.google.com/maps?q=E.+Morales+3275+Veracruz&output=embed">
+</iframe>
+
+</div>
+</section>
+
+<script>
+function agregarPedido(){
+
+    let checkboxes = document.querySelectorAll('input[type="checkbox"]');
+    let lista = document.getElementById("listaPedido");
+    let totalTexto = document.getElementById("total");
+
+    lista.innerHTML = "";
+
+    let precios = {
+        "Cuernos":10,
+        "Moños":10,
+        "Mantecadas":10,
+        "Bombas":15,
+        "Estropajos":10,
+        "Laureles":10,
+        "Barritas de Piña":10,
+        "Orejas":10,
+        "Canillas":10,
+        "Roscas de Canela":10,
+        "Pan de Filadelfia":15,
+        "Mini Baguette":10
+    };
+
+    let total = 0;
+    let seleccionados = [];
+
+    checkboxes.forEach(cb => {
+
+        if(cb.checked){
+
+            let nombre = cb.value;
+            let cantidad = parseInt(document.getElementById(nombre).value) || 1;
+
+            let subtotal = cantidad * precios[nombre];
+            total += subtotal;
+
+            seleccionados.push(`${nombre} x${cantidad}`);
+
+            let li = document.createElement("li");
+            li.textContent = `${nombre} x${cantidad} - $${subtotal}`;
+            lista.appendChild(li);
+        }
+    });
+
+    totalTexto.textContent = "Total: $" + total + " MXN";
+
+    let mensaje = "Hola, quiero hacer un pedido:%0A";
+
+    seleccionados.forEach(p => {
+        mensaje += "- " + p + "%0A";
+    });
+
+    mensaje += "%0ATotal: $" + total + " MXN";
+
+    let telefono = "522296995834";
+    let url = "https://wa.me/" + telefono + "?text=" + mensaje;
+
+    window.open(url, "_blank");
+}
+</script>
+
+<script>
+const dia = new Date().getDay();
+
+let productos = "";
+
+
+
+document.getElementById("productos-dia").innerHTML = productos;
+</script>
+
+</body>
+</html>
